@@ -1,15 +1,17 @@
 import { business, serviceArea } from "@/lib/business";
 import { homePage, servicePages } from "@/lib/pages";
 
+// Extra bottom padding on phones keeps the fixed call bar from covering the
+// footer, and keeps that space in the footer's colour instead of a white strip.
 const Footer = () => {
   return (
-    <footer className="on-ink pb-8 pt-14 sm:pt-20">
+    <footer className="on-ink pb-[calc(7rem+env(safe-area-inset-bottom))] pt-14 sm:pb-8 sm:pt-20">
       <div className="wrap">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8">
           <div className="sm:col-span-2 lg:col-span-5">
             <p className="font-display text-[1.75rem] font-bold leading-tight">Braca Service</p>
             <p className="mt-3 max-w-[26rem] text-white/75">
-              Schlüsseldienst, Autoschlüssel und Schuhmacher an der Luzernerstrasse in Luzern-Littau.
+              Schlüsseldienst, Autoschlüssel und Schuhmacher (Schuster) an der Luzernerstrasse in Luzern-Littau.
             </p>
             <p className="mt-5">
               <a
@@ -20,7 +22,7 @@ const Footer = () => {
               </a>
             </p>
             <p className="mt-1">
-              <a href={`mailto:${business.email}`} className="text-white/85 underline-offset-4 hover:underline">
+              <a href={`mailto:${business.email}`} className="inline-block py-1.5 text-white/85 underline-offset-4 hover:underline">
                 {business.email}
               </a>
             </p>
@@ -28,10 +30,10 @@ const Footer = () => {
 
           <div className="lg:col-span-3">
             <p className="font-bold">Leistungen</p>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2 space-y-1">
               {servicePages.map((p) => (
                 <li key={p.path}>
-                  <a href={p.path} className="text-white/85 underline-offset-4 hover:text-white hover:underline">
+                  <a href={p.path} className="inline-block py-1.5 text-white/85 underline-offset-4 hover:text-white hover:underline">
                     {p.name} Luzern
                   </a>
                 </li>
@@ -39,7 +41,7 @@ const Footer = () => {
               <li>
                 <a
                   href={`${homePage.path}#services`}
-                  className="text-white/85 underline-offset-4 hover:text-white hover:underline"
+                  className="inline-block py-1.5 text-white/85 underline-offset-4 hover:text-white hover:underline"
                 >
                   Alle Leistungen
                 </a>
@@ -54,13 +56,13 @@ const Footer = () => {
               <br />
               {business.postalCode} {business.locality}
             </address>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2 space-y-1">
               <li>
                 <a
                   href={business.mapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white/85 underline-offset-4 hover:text-white hover:underline"
+                  className="inline-block py-1.5 text-white/85 underline-offset-4 hover:text-white hover:underline"
                 >
                   Route planen
                 </a>
@@ -70,7 +72,7 @@ const Footer = () => {
                   href={business.mapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white/85 underline-offset-4 hover:text-white hover:underline"
+                  className="inline-block py-1.5 text-white/85 underline-offset-4 hover:text-white hover:underline"
                 >
                   Auf Google bewerten
                 </a>

@@ -13,12 +13,12 @@ const Locksmith = () => (
   <PageLayout page={locksmithPage}>
     <LandingHero
       page={locksmithPage}
-      heading="Schlüsseldienst in Luzern – Schlüssel nachmachen"
+      heading="Schlüsseldienst in Luzern – Schlüssel kopieren"
       intro="Haus-, Wohnungs-, Briefkasten-, Velo- und Autoschlüssel: Wir machen Ihre Schlüssel präzise nach, meist sofort, während Sie warten. Als verifizierter Partner von dormakaba, Sea, EVVA, Abus und VOX auch Sicherheitsschlüssel nach Code."
       highlights={["Schlüssel nachmachen", "Zylinderschlüssel nach Code", "Autoschlüssel", "Meist sofort fertig"]}
     />
     <ServiceDetail
-      heading="Schlüssel nachmachen lassen in Luzern"
+      heading="Schlüssel kopieren & nachmachen lassen in Luzern"
       intro="Bringen Sie einfach Ihren Originalschlüssel oder Ihre Sicherheitskarte vorbei."
       service={serviceByTitle("Schlüsselservice")}
     />

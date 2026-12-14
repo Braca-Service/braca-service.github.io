@@ -140,6 +140,18 @@ export const faq: { question: string; answer: string; topics: FaqTopic[] }[] = [
       "Das hängt vom Fahrzeugmodell ab. Rufen Sie uns an oder kommen Sie vorbei für einen kostenlosen Autoschlüsseltest und eine unverbindliche Preisauskunft.",
   },
   {
+    question: "Wo kann ich in Luzern einen Schlüssel kopieren lassen?",
+    topics: ["schluessel"],
+    answer:
+      "Bei Braca Service an der Luzernerstrasse 117 in 6014 Luzern (Littau). Wir kopieren Haus-, Wohnungs-, Briefkasten-, Velo-, Motorrad- und Autoschlüssel, meist sofort, während Sie warten. Sicherheitsschlüssel von dormakaba (KABA), Sea, EVVA, Abus und VOX machen wir als verifizierter Partner nach Code.",
+  },
+  {
+    question: "Wo finde ich einen Schuster in Luzern?",
+    topics: ["schuh"],
+    answer:
+      "Braca Service ist Schuhmacher bzw. Schuster an der Luzernerstrasse 117 in 6014 Luzern (Littau). Wir ersetzen Absätze, besohlen Schuhe neu, weiten sie und machen orthopädische Anpassungen. Kleine Reparaturen sind oft in 30–60 Minuten fertig. Telefon: +41 76 401 88 42.",
+  },
+  {
     question: "Wie lange dauert eine Schuhreparatur?",
     topics: ["schuh"],
     answer:

@@ -18,7 +18,7 @@ const PageLayout = ({ page, children }: { page: PageMeta; children: ReactNode })
   }, [page.noindex]);
 
   return (
-    <div className="min-h-screen flex flex-col pb-20 sm:pb-0">
+    <div className="min-h-screen flex flex-col">
       <Header />
       <main id="main" className="flex-1">
         {children}
