@@ -11,13 +11,13 @@ const Shoemaker = () => (
   <PageLayout page={shoePage}>
     <LandingHero
       page={shoePage}
-      heading="Schuhmacher & Schuster in Luzern"
+      heading="Schuhmacher & Schuster in Luzern – Schuhreparatur"
       intro="Ihr Schuster in Luzern-Littau. Reparieren statt wegwerfen: Wir ersetzen Absätze, besohlen Ihre Schuhe neu, weiten sie und passen sie orthopädisch an. Kleine Reparaturen sind oft in 30–60 Minuten fertig."
       highlights={["Schuhreparatur", "Absatz ersetzen", "Neu besohlen", "Orthopädische Anpassungen"]}
     />
     <ServiceDetail
       heading="Schuhreparaturen beim Schuhmacher in Luzern"
-      intro="Ob Damenabsatz, Herrenschuh, Stiefel oder Wanderschuh: Wir reparieren fachgerecht und mit hochwertigem Material."
+      intro="Ob Damenabsatz, Herrenschuh, Stiefel oder Wanderschuh: Wir reparieren fachgerecht und mit hochwertigem Material. Zu uns nach Littau kommen Kundinnen und Kunden aus der ganzen Stadt Luzern und aus Kriens, Horw, Emmen, Ebikon, Malters und Umgebung."
       service={serviceByTitle("Schuhreparaturen")}
     />
     <ServiceDetail
