@@ -25,7 +25,7 @@ export const structuredData = (page: PageMeta) => {
         name: business.name,
         alternateName: ["Braca Service", "Braca Multi Service"],
         description:
-          "Schlüsseldienst und Schuhmacher in Luzern. Autoschlüssel kopieren und reparieren für jede Automarke – mit und ohne Keyless. Wegfahrsperre programmieren, Schlüssel nachmachen, Schuhreparaturen, Gravuren und Stempel. Verifizierter Partner von dormakaba, Sea, EVVA, Abus und VOX.",
+          "Schlüsseldienst, Schuhmacher und Schuster in Luzern. Autoschlüssel kopieren und reparieren für jede Automarke – mit und ohne Keyless. Wegfahrsperre programmieren, Schlüssel nachmachen, Schuhreparaturen, Gravuren und Stempel. Verifizierter Partner von dormakaba, Sea, EVVA, Abus und VOX.",
         url: siteUrl,
         image: `${siteUrl}og-image.png`,
         logo: `${siteUrl}favicon.png`,
@@ -68,8 +68,16 @@ export const structuredData = (page: PageMeta) => {
           "Wegfahrsperre programmieren",
           "Schlüssel nachmachen",
           "Schlüsseldienst",
+          "Schlüssel kopieren",
+          "Schlüsselservice",
+          "Türöffnung",
+          "Notfall-Türöffnung",
+          "Zylinderschlüssel nach Code",
           "Schuhreparatur",
           "Schuhmacher",
+          "Schuster",
+          "Absatz ersetzen",
+          "Schuhe besohlen",
           "Gravuren",
           "Stempel",
           ...carBrands.map((brand) => `${brand} Autoschlüssel`),
@@ -85,10 +93,10 @@ export const structuredData = (page: PageMeta) => {
             },
             offer(
               "Schlüsseldienst",
-              "Schlüssel nachmachen, Zylinderschlüssel nach Code, Briefkasten-, Velo- und Motorradschlüssel. Partner von dormakaba, Sea, EVVA, Abus und VOX."
+              "Türöffnung im Notfall (kein 24/7-Service), Schlüssel nachmachen, Zylinderschlüssel nach Code, Briefkasten-, Velo- und Motorradschlüssel. Partner von dormakaba, Sea, EVVA, Abus und VOX."
             ),
             offer(
-              "Schuhmacher / Schuhreparatur",
+              "Schuhmacher / Schuster / Schuhreparatur",
               "Absatz ersetzen, Schuhe neu besohlen, orthopädische Anpassungen, Weiten, Wanderschuh-Service."
             ),
             offer("Gravuren", "Briefkastenschilder, Klingelschilder, Türschilder, Namensschilder, Hundemarken."),

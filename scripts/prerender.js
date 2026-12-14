@@ -86,11 +86,15 @@ fs.writeFileSync(
 );
 console.log('Prerendered 404.html');
 
-const lastmod = new Date().toISOString().slice(0, 10);
+// lastmod comes from each page's `updated` date, not the build date: a date
+// that changes on every deploy tells Google nothing and makes it ignore lastmod.
+for (const p of pages) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.updated ?? '')) throw new Error(`page ${p.path} needs an updated date (YYYY-MM-DD)`);
+}
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages
-  .map((p) => `  <url>\n    <loc>${new URL(p.path, siteUrl).href}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`)
+  .map((p) => `  <url>\n    <loc>${new URL(p.path, siteUrl).href}</loc>\n    <lastmod>${p.updated}</lastmod>\n  </url>`)
   .join('\n')}
 </urlset>
 `;

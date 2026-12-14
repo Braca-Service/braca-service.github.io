@@ -15,7 +15,7 @@ const Hero = () => (
 
         <p className="mt-4 max-w-[34rem] text-white/80 sm:mt-6 sm:text-[1.3125rem] sm:leading-normal">
           Wir kopieren und reparieren Autoschlüssel jeder Marke, auch Keyless. Dazu Schlüssel nachmachen,
-          Schuhreparaturen und Gravuren, vieles während Sie warten.
+          Türöffnungen im Notfall, Schuhreparaturen und Gravuren, vieles während Sie warten.
         </p>
 
         <OpenNow onInk className="mt-5 lg:hidden" />

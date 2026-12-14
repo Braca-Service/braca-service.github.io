@@ -70,7 +70,7 @@ const OpeningHours = () => {
             <div>
               <dt className="text-[0.9375rem] text-slate">E-Mail</dt>
               <dd>
-                <a href={`mailto:${business.email}`} className="text-link break-all">
+                <a href={`mailto:${business.email}`} className="text-link inline-block break-all py-1">
                   {business.email}
                 </a>
               </dd>

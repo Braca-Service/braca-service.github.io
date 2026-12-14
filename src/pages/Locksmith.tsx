@@ -4,6 +4,7 @@ import ServiceDetail from "@/components/landing/ServiceDetail";
 import RelatedServices from "@/components/landing/RelatedServices";
 import FAQSection from "@/components/FAQSection";
 import OpeningHours from "@/components/OpeningHours";
+import CallButton from "@/components/CallButton";
 import { carKeyPage, locksmithPage } from "@/lib/pages";
 import { serviceByTitle } from "@/lib/services";
 
@@ -13,12 +14,12 @@ const Locksmith = () => (
   <PageLayout page={locksmithPage}>
     <LandingHero
       page={locksmithPage}
-      heading="Schlüsseldienst in Luzern – Schlüssel nachmachen"
-      intro="Haus-, Wohnungs-, Briefkasten-, Velo- und Autoschlüssel: Wir machen Ihre Schlüssel präzise nach, meist sofort, während Sie warten. Als verifizierter Partner von dormakaba, Sea, EVVA, Abus und VOX auch Sicherheitsschlüssel nach Code."
-      highlights={["Schlüssel nachmachen", "Zylinderschlüssel nach Code", "Autoschlüssel", "Meist sofort fertig"]}
+      heading="Schlüsseldienst in Luzern – Schlüssel kopieren"
+      intro="Haus-, Wohnungs-, Briefkasten-, Velo- und Autoschlüssel: Wir machen Ihre Schlüssel präzise nach, meist sofort, während Sie warten. Als verifizierter Partner von dormakaba, Sea, EVVA, Abus und VOX auch Sicherheitsschlüssel nach Code. Ausgesperrt? Wir öffnen Ihre Tür im Notfall."
+      highlights={["Schlüssel nachmachen", "Türöffnung im Notfall", "Zylinderschlüssel nach Code", "Autoschlüssel"]}
     />
     <ServiceDetail
-      heading="Schlüssel nachmachen lassen in Luzern"
+      heading="Schlüssel kopieren & nachmachen lassen in Luzern"
       intro="Bringen Sie einfach Ihren Originalschlüssel oder Ihre Sicherheitskarte vorbei."
       service={serviceByTitle("Schlüsselservice")}
     />
@@ -49,6 +50,22 @@ const Locksmith = () => (
             Mehr zu Autoschlüsseln
           </a>
         </div>
+      </div>
+    </section>
+
+    <section className="py-16 sm:py-24" aria-labelledby="tueroeffnung">
+      <div className="wrap max-w-[48rem]">
+        <h2 id="tueroeffnung" className="text-[1.75rem] leading-tight sm:text-[2.25rem]">
+          Ausgesperrt? Türöffnung im Notfall in Luzern
+        </h2>
+        <p className="mt-4 text-slate sm:text-[1.1875rem]">
+          Tür ins Schloss gefallen oder Schlüssel verloren? Wir öffnen Ihre Haus- oder Wohnungstür in Luzern und
+          Umgebung. Rufen Sie an, wir sagen Ihnen sofort, wann wir bei Ihnen sein können.
+        </p>
+        <p className="mt-3 text-slate sm:text-[1.1875rem]">
+          Bitte beachten Sie: Wir bieten keinen 24/7-Notdienst an.
+        </p>
+        <CallButton label="Türöffnung:" className="mt-7" />
       </div>
     </section>
 
