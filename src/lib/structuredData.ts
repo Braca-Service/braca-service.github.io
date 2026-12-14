@@ -70,6 +70,8 @@ export const structuredData = (page: PageMeta) => {
           "Schlüsseldienst",
           "Schlüssel kopieren",
           "Schlüsselservice",
+          "Türöffnung",
+          "Notfall-Türöffnung",
           "Zylinderschlüssel nach Code",
           "Schuhreparatur",
           "Schuhmacher",
@@ -91,7 +93,7 @@ export const structuredData = (page: PageMeta) => {
             },
             offer(
               "Schlüsseldienst",
-              "Schlüssel nachmachen, Zylinderschlüssel nach Code, Briefkasten-, Velo- und Motorradschlüssel. Partner von dormakaba, Sea, EVVA, Abus und VOX."
+              "Türöffnung im Notfall (kein 24/7-Service), Schlüssel nachmachen, Zylinderschlüssel nach Code, Briefkasten-, Velo- und Motorradschlüssel. Partner von dormakaba, Sea, EVVA, Abus und VOX."
             ),
             offer(
               "Schuhmacher / Schuster / Schuhreparatur",

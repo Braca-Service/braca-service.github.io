@@ -45,7 +45,7 @@ export const locksmithPage: PageMeta = {
   name: "Schlüsseldienst",
   title: "Schlüsseldienst Luzern – Schlüssel kopieren & nachmachen | Braca Service",
   description:
-    "Schlüsseldienst in Luzern: Schlüssel kopieren & nachmachen, Zylinderschlüssel nach Code, Briefkasten-, Velo- & Motorradschlüssel. Partner von dormakaba, Sea, EVVA, Abus & VOX. Meist sofort fertig.",
+    "Schlüsseldienst in Luzern: Türöffnung im Notfall, Schlüssel kopieren & nachmachen, Zylinderschlüssel nach Code, Briefkasten-, Velo- & Motorradschlüssel. Partner von dormakaba, Sea, EVVA, Abus & VOX.",
   faqTopic: "schluessel",
   serviceType: "Schlüsseldienst",
   updated: "2026-12-14",

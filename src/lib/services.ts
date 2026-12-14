@@ -18,6 +18,7 @@ export const services: Service[] = [
       "Autoschlüssel kopieren und reparieren, alle Marken, auch Keyless",
       "Zylinderschlüssel und Ersatzschlüssel nach Code",
       "Briefkasten-, Velo- und Motorradschlüssel",
+      "Türöffnung im Notfall (kein 24/7-Service)",
       "Präzise Duplikate in wenigen Minuten",
       "Spezial- und Markenschlüssel von EVVA, Abus und dormakaba",
     ],

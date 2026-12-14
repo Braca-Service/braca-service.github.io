@@ -146,6 +146,12 @@ export const faq: { question: string; answer: string; topics: FaqTopic[] }[] = [
       "Bei Braca Service an der Luzernerstrasse 117 in 6014 Luzern (Littau). Wir kopieren Haus-, Wohnungs-, Briefkasten-, Velo-, Motorrad- und Autoschlüssel, meist sofort, während Sie warten. Sicherheitsschlüssel von dormakaba (KABA), Sea, EVVA, Abus und VOX machen wir als verifizierter Partner nach Code.",
   },
   {
+    question: "Ich habe mich ausgesperrt. Macht ihr Türöffnungen?",
+    topics: ["schluessel"],
+    answer:
+      "Ja, wir öffnen Türen im Notfall in Luzern und Umgebung. Rufen Sie an: +41 76 401 88 42, wir sagen Ihnen sofort, wann wir bei Ihnen sein können. Einen 24/7-Notdienst bieten wir nicht an.",
+  },
+  {
     question: "Wo finde ich einen Schuster in Luzern?",
     topics: ["schuh"],
     answer:
