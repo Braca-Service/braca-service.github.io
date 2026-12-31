@@ -25,7 +25,7 @@ const CarKeys = () => (
         },
         {
           title: "Vorbeikommen",
-          text: "Bringen Sie Ihren Schlüssel mit an die Luzernerstrasse 117. Wir sagen Ihnen am Telefon, ob auch das Fahrzeug nötig ist.",
+          text: "Bringen Sie Ihren Originalschlüssel mit an die Luzernerstrasse 117. Wir sagen Ihnen am Telefon, ob auch das Fahrzeug nötig ist.",
         },
         {
           title: "Fertig & getestet",

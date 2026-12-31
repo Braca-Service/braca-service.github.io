@@ -132,7 +132,7 @@ export const faq: { question: string; answer: string; topics: FaqTopic[]; home?:
     topics: ["auto"],
     home: true,
     answer:
-      "Rufen Sie uns an: +41 76 401 88 42. Mit Marke, Modell und Jahrgang sagen wir Ihnen, ob wir ohne Originalschlüssel helfen können, was es kostet und ob das Auto dafür nötig ist.",
+      "Ohne Originalschlüssel können wir leider keinen neuen Autoschlüssel machen. Bitte wenden Sie sich an Ihre Markengarage. Haben Sie noch einen funktionierenden Schlüssel, bringen Sie ihn vorbei: Wir machen Ihnen einen Zweitschlüssel.",
   },
   {
     question: "Könnt ihr Keyless-Go-Schlüssel kopieren und programmieren?",

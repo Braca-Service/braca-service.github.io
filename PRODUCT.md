@@ -28,6 +28,7 @@ Autoschlüssel fast jeder Marke, auch Keyless, dazu Schuhmacher und Gravuren am 
 
 - Türöffnung im Notfall, aber kein 24/7-Notdienst. Nie etwas anderes andeuten.
 - Bezahlung nur mit TWINT oder Bargeld, keine Karten.
+- Für einen neuen Autoschlüssel braucht es immer den Originalschlüssel.
 - Der Autoschlüsseltest ist kostenlos. Preise für Autoschlüssel hängen vom Modell ab und werden auf Anfrage genannt.
 - Statische Seiten, beim Build vorgerendert und über GitHub Pages veröffentlicht.
 

@@ -19,8 +19,8 @@ const CarKeySection = ({ heading = "Autoschlüssel kopieren & reparieren in Luze
           <div className="mt-8 border-t-2 border-ink pt-4">
             <h3 className="heading-sub">Einzigen Autoschlüssel verloren?</h3>
             <p className="mt-1.5 text-slate">
-              Rufen Sie an. Mit Marke, Modell und Jahrgang sagen wir Ihnen, ob wir ohne Originalschlüssel helfen
-              können und ob das Auto dafür nötig ist.
+              Ohne Original können wir keinen neuen Schlüssel machen. Bitte wenden Sie sich an Ihre Markengarage.
+              Haben Sie noch einen Schlüssel, kopieren wir ihn, bevor auch der letzte weg ist.
             </p>
           </div>
           <div className="mt-8 flex flex-col items-start gap-5">
