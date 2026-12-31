@@ -15,7 +15,7 @@ const RelatedServices = ({ current }: { current: PageMeta }) => {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="block rounded-lg border-2 border-steel-line px-5 py-4 font-display text-[1.3125rem] font-bold text-ink transition-colors hover:border-brand hover:text-brand"
+                className="block rounded-lg border-2 border-steel-line px-5 py-4 font-display text-[min(1.3125rem,6.5vw)] font-bold text-ink transition-colors hover:border-brand hover:text-brand"
               >
                 {link.label}
               </a>
