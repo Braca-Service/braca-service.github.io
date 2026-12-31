@@ -28,7 +28,7 @@ export const structuredData = (page: PageMeta) => {
         name: business.name,
         alternateName: ["Braca Service", "Braca Multi Service"],
         description:
-          "Schlüsseldienst, Schuhmacher und Schuster in Luzern. Autoschlüssel kopieren und reparieren für jede Automarke – mit und ohne Keyless. Wegfahrsperre programmieren, Schlüssel nachmachen, Schuhreparaturen, Gravuren und Stempel. Verifizierter Partner von dormakaba, Sea, EVVA, Abus und VOX.",
+          "Schlüsseldienst, Schuhmacher und Schuster in Luzern. Autoschlüssel kopieren und reparieren für fast jede Automarke – mit und ohne Keyless. Wegfahrsperre programmieren, Schlüssel nachmachen, Schuhreparaturen, Gravuren und Stempel. Verifizierter Partner von dormakaba, Sea, EVVA, Abus und VOX.",
         url: siteUrl,
         image: `${siteUrl}og-image.png`,
         logo: `${siteUrl}favicon.png`,

@@ -7,6 +7,7 @@ export const siteUrl = "https://bracaservice.ch/";
 export const business = {
   name: "Braca Service Luzern",
   phoneDisplay: "+41 76 401 88 42",
+  phoneShort: "076 401 88 42", // for buttons, where space is tight
   phoneHref: "+41764018842",
   email: "bracaservice@sunrise.ch",
   streetAddress: "Luzernerstrasse 117",
@@ -121,7 +122,7 @@ export type FaqTopic = "auto" | "schluessel" | "schuh";
 // every entry of their topic.
 export const faq: { question: string; answer: string; topics: FaqTopic[]; home?: boolean }[] = [
   {
-    question: "Kann ich bei euch einen Autoschlüssel kopieren lassen?",
+    question: "Kann ich bei Ihnen einen Autoschlüssel kopieren lassen?",
     topics: ["auto", "schluessel"],
     home: true,
     answer:
@@ -135,13 +136,13 @@ export const faq: { question: string; answer: string; topics: FaqTopic[]; home?:
       "Ohne Originalschlüssel können wir leider keinen neuen Autoschlüssel machen. Bitte wenden Sie sich an Ihre Markengarage. Haben Sie noch einen funktionierenden Schlüssel, bringen Sie ihn vorbei: Wir machen Ihnen einen Zweitschlüssel.",
   },
   {
-    question: "Könnt ihr Keyless-Go-Schlüssel kopieren und programmieren?",
+    question: "Können Sie Keyless-Go-Schlüssel kopieren und programmieren?",
     topics: ["auto"],
     answer:
       "Ja. Wir kopieren und programmieren sowohl Keyless-Schlüssel (Keyless Entry / Keyless Go / Smart Key) als auch Autoschlüssel ohne Keyless-Funktion.",
   },
   {
-    question: "Für welche Automarken macht ihr Autoschlüssel?",
+    question: "Für welche Automarken machen Sie Autoschlüssel?",
     topics: ["auto"],
     answer:
       "Für jede gängige Automarke, z. B. VW, Audi, BMW, Mercedes-Benz, Škoda, Seat, Opel, Ford, Renault, Peugeot, Citroën, Fiat, Toyota, Mazda, Nissan, Honda, Hyundai, Kia, Volvo, Mini, Porsche und viele mehr.",
@@ -166,7 +167,7 @@ export const faq: { question: string; answer: string; topics: FaqTopic[]; home?:
       "Bei Braca Service an der Luzernerstrasse 117 in 6014 Luzern (Littau). Wir kopieren Haus-, Wohnungs-, Briefkasten-, Velo-, Motorrad- und Autoschlüssel, meist sofort, während Sie warten. Sicherheitsschlüssel von dormakaba (KABA), Sea, EVVA, Abus und VOX machen wir als verifizierter Partner nach Code.",
   },
   {
-    question: "Ich habe mich ausgesperrt. Macht ihr Türöffnungen?",
+    question: "Ich habe mich ausgesperrt. Machen Sie Türöffnungen?",
     topics: ["schluessel"],
     home: true,
     answer:
@@ -186,13 +187,13 @@ export const faq: { question: string; answer: string; topics: FaqTopic[]; home?:
       "Kleine Reparaturen dauern meist 30–60 Minuten; Besohlen oder aufwändigere Arbeiten können 1–3 Werktage benötigen.",
   },
   {
-    question: "Bietet ihr Express-Service an?",
+    question: "Bieten Sie Express-Service an?",
     topics: ["schluessel", "schuh"],
     answer:
-      "Ja — viele Reparaturen (Absatz, Batteriewechsel, Schlüsselduplikate) erledigen wir oft sofort, während Sie warten.",
+      "Ja, viele Reparaturen (Absatz, Batteriewechsel, Schlüsselduplikate) erledigen wir oft sofort, während Sie warten.",
   },
   {
-    question: "Akzeptiert ihr Markenschuhe und orthopädische Anpassungen?",
+    question: "Reparieren Sie auch Markenschuhe, und machen Sie orthopädische Anpassungen?",
     topics: ["schuh"],
     answer:
       "Wir reparieren Markenschuhe professionell und bieten orthopädische Anpassungen nach Bedarf an.",
@@ -205,7 +206,7 @@ export const faq: { question: string; answer: string; topics: FaqTopic[]; home?:
       "Wir akzeptieren TWINT und Bargeld. Kartenzahlungen sind derzeit leider nicht möglich.",
   },
   {
-    question: "Wie kann ich anrufen oder euch besuchen?",
+    question: "Wie kann ich Sie anrufen oder besuchen?",
     topics: ["auto", "schluessel", "schuh"],
     answer:
       "Rufen Sie an: +41 76 401 88 42 oder kommen Sie vorbei: Luzernerstrasse 117, 6014 Luzern. Wir freuen uns auf Ihren Besuch.",

@@ -15,7 +15,7 @@ export const services: Service[] = [
     href: "/schluesseldienst-luzern/",
     linkLabel: "Mehr zum Schlüsseldienst",
     items: [
-      "Autoschlüssel kopieren und reparieren, alle Marken, auch Keyless",
+      "Autoschlüssel kopieren und reparieren, fast alle Marken, auch Keyless",
       "Zylinderschlüssel und Ersatzschlüssel nach Code",
       "Briefkasten-, Velo- und Motorradschlüssel",
       "Türöffnung im Notfall (kein 24/7-Service)",

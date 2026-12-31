@@ -1,67 +1,30 @@
-import { MapPin } from "lucide-react";
-import HeroShell from "@/components/HeroShell";
-import CallButton from "@/components/CallButton";
-import OpenNow from "@/components/OpenNow";
-import HoursPlate from "@/components/HoursPlate";
-import ShopAddress from "@/components/ShopAddress";
-import { business } from "@/lib/business";
+import HeroActions from "@/components/HeroActions";
+import Photo from "@/components/Photo";
+import type { PhotoSource } from "@/lib/photos";
 import { homePage, type PageMeta } from "@/lib/pages";
 
-type Props = {
-  page: PageMeta;
-  heading: string;
-  intro: string;
-  highlights: string[];
-};
+type Props = { page: PageMeta; heading: string; intro: string; photo: PhotoSource };
 
-const LandingHero = ({ page, heading, intro, highlights }: Props) => {
-  return (
-    <HeroShell>
-      <nav aria-label="Breadcrumb" className="mb-5 text-[0.9375rem] text-white/70 sm:mb-8">
-        <ol className="flex flex-wrap items-center gap-2">
+const LandingHero = ({ page, heading, intro, photo }: Props) => (
+  <section className="lg:grid lg:min-h-[34rem] lg:grid-cols-2">
+    <div className="px-5 pb-8 pt-5 sm:px-8 lg:ml-auto lg:flex lg:w-full lg:max-w-[39rem] lg:flex-col lg:justify-center lg:py-12 lg:pr-14">
+      <nav aria-label="Brotkrümel" className="mb-4 text-[0.9375rem]">
+        <ol className="flex flex-wrap items-center gap-x-2">
           <li>
-            <a href={homePage.path} className="underline-offset-4 hover:text-white hover:underline">
+            <a href={homePage.path} className="inline-flex min-h-11 items-center text-brand underline underline-offset-4">
               {homePage.name}
             </a>
           </li>
           <li aria-hidden="true">/</li>
-          <li aria-current="page" className="font-bold text-white">
-            {page.name}
-          </li>
+          <li aria-current="page">{page.name}</li>
         </ol>
       </nav>
-
-      <div className="grid gap-x-8 gap-y-10 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-7">
-          <h1 className="text-[min(clamp(2rem,1.3rem+3vw,3.75rem),10vw)] leading-[1.04] tracking-[-0.01em]">{heading}</h1>
-          <p className="mt-4 max-w-[36rem] text-white/80 sm:mt-6 sm:text-[1.3125rem] sm:leading-normal">{intro}</p>
-
-          <ul className="mt-6 grid gap-x-6 gap-y-2 sm:grid-cols-2">
-            {highlights.map((h) => (
-              <li key={h} className="flex items-baseline gap-3 font-bold">
-                <span aria-hidden="true" className="h-2 w-2 shrink-0 translate-y-[-0.1em] bg-brass" />
-                {h}
-              </li>
-            ))}
-          </ul>
-
-          <OpenNow onInk className="mt-6 lg:hidden" />
-          <ShopAddress className="mt-1 lg:hidden" />
-
-          {/* On phones the fixed call bar at the bottom carries these two actions. */}
-          <div className="mt-8 hidden flex-wrap gap-3 sm:flex">
-            <CallButton />
-            <a href={business.routeLink} target="_blank" rel="noopener noreferrer" className="btn-quiet">
-              <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span>Route planen</span>
-            </a>
-          </div>
-        </div>
-
-        <HoursPlate className="hidden lg:col-span-4 lg:col-start-9 lg:block" />
-      </div>
-    </HeroShell>
-  );
-};
+      <h1 className="h-page">{heading}</h1>
+      <p className="lead mt-4">{intro}</p>
+      <HeroActions />
+    </div>
+    <Photo photo={photo} eager sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[3/2] object-bottom lg:aspect-auto lg:h-full" />
+  </section>
+);
 
 export default LandingHero;

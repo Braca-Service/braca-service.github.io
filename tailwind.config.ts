@@ -14,38 +14,20 @@ export default {
     },
     extend: {
       fontFamily: {
-        // Body and UI: built for legibility, with clearly distinct numerals for hours and phone numbers.
-        sans: [
-          '"Atkinson Hyperlegible Next Variable"',
-          "ui-sans-serif",
-          "system-ui",
-          "-apple-system",
-          "Segoe UI",
-          "Roboto",
-          "Arial",
-          "sans-serif",
-        ],
-        // Headings: a slab serif that echoes the "Braca" wordmark in the logo.
-        display: ['"Zilla Slab"', "Rockwell", "Roboto Slab", "Georgia", "serif"],
+        sans: ['"Figtree Variable"', "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"],
       },
       colors: {
         // Braca palette
-        ink: {
-          DEFAULT: "#1b2150", // Tinte: deep logo blue, hero and footer
-          soft: "#2a3168",
+        ink: "#1b2150", // headings and footer: the logo blue, darkened
+        brand: {
+          DEFAULT: "#4a57a3", // the logo colour: buttons and links
+          dark: "#3a4688",
         },
-        brand: "#4a57a3", // Braca-Blau: the logo colour
-        brass: {
-          DEFAULT: "#d6ae52", // Messing: key blanks; reserved for the call button and the key edge
-          light: "#e4c47a",
-        },
-        steel: {
-          DEFAULT: "#e7e9f0", // Stahl: alternate sections
-          light: "#f3f4f8",
-          line: "#cdd1de",
-        },
-        graphite: "#262a40", // body text
-        slate: "#5a5f78", // secondary text
+        tint: "#eef0f8", // the one tinted section
+        rule: "#d3d8e8", // lines
+        graphite: "#2b3047", // body text
+        slate: "#565d77", // secondary text
+        open: "#1f8a57", // the "open now" dot
 
         // shadcn/ui tokens
         border: "hsl(var(--border))",

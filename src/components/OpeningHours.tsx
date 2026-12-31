@@ -1,98 +1,81 @@
-import { MapPin } from "lucide-react";
 import OpenNow from "@/components/OpenNow";
+import Photo from "@/components/Photo";
+import RouteButton from "@/components/RouteButton";
 import { business, openingHours } from "@/lib/business";
+import { mapImage } from "@/lib/photos";
 import { useOpenStatus } from "@/hooks/use-open-status";
 import { cn } from "@/lib/utils";
 
 const OpeningHours = () => {
   const live = useOpenStatus();
+  const closedToday = live?.status?.open === false && live.status.closure;
 
   return (
-    <section id="opening-hours" className="bg-steel py-16 sm:py-24">
-      <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-x-8">
-        <div className="lg:col-span-6">
-          <h2 className="heading-section">Öffnungszeiten</h2>
-          <OpenNow className="mt-4" />
+    <section id="opening-hours" className="border-t border-rule lg:grid lg:grid-cols-2">
+      <div className="px-5 py-14 sm:px-8 sm:py-20 lg:ml-auto lg:w-full lg:max-w-[39rem] lg:pr-14">
+        <h2 className="h-section">Öffnungszeiten und Kontakt</h2>
+        <OpenNow className="mt-4" />
 
-          <dl className="mt-8 rounded-lg bg-white px-5 sm:px-7">
-            {openingHours.map((g) => {
-              const isToday = live !== null && g.days.includes(live.clock.day);
-              return (
-                <div
-                  key={g.label}
-                  className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-steel-line py-4 last:border-b-0 sm:py-5"
-                >
-                  <dt className={cn("font-bold", isToday ? "text-brand" : "text-ink")}>
-                    {g.label}
-                    {isToday && <span className="ml-2 font-normal">{live?.status?.open === false && live.status.closure ? "(heute geschlossen)" : "(heute)"}</span>}
-                  </dt>
-                  <dd className="ml-auto text-right font-display text-[1.1875rem] font-semibold text-ink">
-                    {g.periods.length ? (
-                      g.periods.map(([o, c]) => (
+        <dl className="mt-6 border-t border-rule">
+          {openingHours.map((g) => {
+            const isToday = live !== null && g.days.includes(live.clock.day);
+            return (
+              <div
+                key={g.label}
+                className={cn(
+                  "flex flex-wrap items-baseline justify-between gap-x-4 border-b border-rule py-3",
+                  isToday && "font-bold text-ink"
+                )}
+              >
+                <dt>
+                  {g.label}
+                  {isToday && (closedToday ? " (heute geschlossen)" : " (heute)")}
+                </dt>
+                <dd className="ml-auto text-right tabular-nums">
+                  {g.periods.length
+                    ? g.periods.map(([o, c]) => (
                         <span key={o} className="block">
                           {o}–{c}
                         </span>
                       ))
-                    ) : (
-                      <span className="font-sans text-base font-normal text-slate">Geschlossen</span>
-                    )}
-                  </dd>
-                </div>
-              );
-            })}
-          </dl>
-          <p className="mt-4 text-slate">An gesetzlichen Feiertagen geschlossen.</p>
-        </div>
+                    : "Geschlossen"}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+        <p className="mt-3 text-slate">An gesetzlichen Feiertagen geschlossen.</p>
 
-        <div id="contact" className="lg:col-span-5 lg:col-start-8">
-          <h2 className="heading-section">Kontakt</h2>
-
-          <address className="mt-6 not-italic">
-            <span className="block font-display text-[min(1.75rem,8.5vw)] font-bold leading-tight text-ink sm:text-[2.25rem]">
-              {business.streetAddress}
-              <br />
-              {business.postalCode} {business.locality}
-            </span>
-            <span className="mt-1 block text-slate">Stadtteil Littau, {business.country}</span>
-          </address>
-
-          <dl className="mt-8 space-y-5">
-            <div>
-              <dt className="text-[0.9375rem] text-slate">Telefon</dt>
-              <dd>
-                <a
-                  href={`tel:${business.phoneHref}`}
-                  className="font-display text-[1.5rem] font-bold text-ink underline decoration-steel-line decoration-2 underline-offset-4 hover:decoration-brand"
-                >
-                  {business.phoneDisplay}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[0.9375rem] text-slate">E-Mail</dt>
-              <dd>
-                <a href={`mailto:${business.email}`} className="text-link inline-block break-all py-1">
-                  {business.email}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[0.9375rem] text-slate">Bezahlen</dt>
-              <dd>TWINT oder bar. Kartenzahlung ist derzeit nicht möglich.</dd>
-            </div>
-          </dl>
-
-          <a
-            href={business.routeLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-quiet mt-8 border-ink/25 text-ink hover:border-ink max-sm:flex"
-          >
-            <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span>Route planen</span>
+        <address id="contact" className="mt-8 not-italic">
+          <strong className="block text-[min(1.3125rem,7vw)] font-bold leading-snug text-ink">
+            {business.streetAddress}
+            <br />
+            {business.postalCode} Luzern-Littau
+          </strong>
+          <a href={`tel:${business.phoneHref}`} className="text-link mt-3 flex min-h-11 w-fit items-center">
+            {business.phoneDisplay}
           </a>
-        </div>
+          <a href={`mailto:${business.email}`} className="text-link flex min-h-11 w-fit items-center [overflow-wrap:anywhere]">
+            {business.email}
+          </a>
+        </address>
+        <RouteButton className="mt-5 max-sm:w-full" />
       </div>
+
+      <a
+        href={business.mapsLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="relative block min-h-[20rem] lg:min-h-0"
+        aria-label="Geschäft in Google Maps öffnen"
+      >
+        <Photo photo={mapImage} sizes="(min-width: 1024px) 50vw, 100vw" className="absolute inset-0 h-full" />
+        <svg viewBox="0 0 32 42" aria-hidden="true" className="absolute left-1/2 top-1/2 h-14 w-auto -translate-x-1/2 -translate-y-full">
+          <path d="M16 41C16 41 30 25 30 15.500A14 14 0 0 0 2 15.500C2 25 16 41 16 41Z" fill="#4a57a3" stroke="#fff" strokeWidth="2" />
+          <circle cx="16" cy="15.500" r="5" fill="#fff" />
+        </svg>
+        <span className="absolute bottom-0 right-0 bg-white px-2 py-0.5 text-[0.8125rem] text-graphite">© swisstopo</span>
+      </a>
     </section>
   );
 };

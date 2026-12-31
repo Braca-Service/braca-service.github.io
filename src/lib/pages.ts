@@ -25,7 +25,7 @@ export const homePage: PageMeta = {
   name: "Startseite",
   title: "Schlüsseldienst & Autoschlüssel Luzern – Schuhmacher | Braca Service",
   description:
-    "Schlüsseldienst, Schuhmacher & Schuster in Luzern: Autoschlüssel kopieren & reparieren – jede Marke, mit und ohne Keyless. Wegfahrsperre, Schlüssel kopieren, Schuhreparatur. Kostenloser Autoschlüsseltest.",
+    "Schlüsseldienst, Schuhmacher & Schuster in Luzern: Autoschlüssel kopieren & reparieren – fast jede Marke, mit und ohne Keyless. Wegfahrsperre, Schlüssel kopieren, Schuhreparatur. Kostenloser Autoschlüsseltest.",
   updated: "2026-12-31",
 };
 
@@ -34,7 +34,7 @@ export const carKeyPage: PageMeta = {
   name: "Autoschlüssel",
   title: "Autoschlüssel kopieren & reparieren in Luzern – auch Keyless | Braca Service",
   description:
-    "Autoschlüssel nachmachen in Luzern für jede Automarke – mit und ohne Keyless. Funkschlüssel reparieren, Wegfahrsperre & Transponder programmieren. Kostenloser Autoschlüsseltest. ☎ +41 76 401 88 42",
+    "Autoschlüssel nachmachen in Luzern für fast jede Automarke – mit und ohne Keyless. Funkschlüssel reparieren, Wegfahrsperre & Transponder programmieren. Kostenloser Autoschlüsseltest. ☎ +41 76 401 88 42",
   faqTopic: "auto",
   serviceType: "Autoschlüssel kopieren und reparieren",
   updated: "2026-12-31",

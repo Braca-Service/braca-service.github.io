@@ -1,23 +1,20 @@
-// A real sequence (call, come by, done), so numbered.
-const Steps = ({ heading, steps }: { heading: string; steps: { title: string; text: string }[] }) => {
-  return (
-    <section className="bg-steel py-16 sm:py-24">
-      <div className="wrap">
-        <h2 className="heading-section max-w-[40rem]">{heading}</h2>
-        <ol className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
-          {steps.map((step, i) => (
-            <li key={step.title} className="border-t-2 border-ink pt-5">
-              <span aria-hidden="true" className="block font-display text-[3.75rem] font-bold leading-none text-brand">
-                {i + 1}
-              </span>
-              <h3 className="heading-sub mt-4">{step.title}</h3>
-              <p className="mt-2 text-slate">{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-};
+// A real sequence (call, come by, done), so an ordered list.
+const Steps = ({ heading, steps }: { heading: string; steps: { title: string; text: string }[] }) => (
+  <section className="py-14 sm:py-20">
+    <div className="wrap">
+      <h2 className="h-section">{heading}</h2>
+      <ol className="mt-7 grid gap-x-12 gap-y-7 md:grid-cols-3">
+        {steps.map((step, i) => (
+          <li key={step.title}>
+            <h3 className="h-item">
+              {i + 1}. {step.title}
+            </h3>
+            <p className="mt-1.5">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+);
 
 export default Steps;
