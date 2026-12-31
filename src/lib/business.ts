@@ -19,8 +19,8 @@ export const business = {
   routeLink:
     "https://www.google.com/maps/dir/?api=1&destination=Braca+Service%2C+Luzernerstrasse+117%2C+6014+Luzern&destination_place_id=ChIJ3zuO_Dj7j0cRKRPg-x3sejM",
   reviewLink: "https://search.google.com/local/writereview?placeid=ChIJ3zuO_Dj7j0cRKRPg-x3sejM",
-  latitude: 47.0502,
-  longitude: 8.3093,
+  latitude: 47.0504,
+  longitude: 8.2692,
 };
 
 // Weekdays use JavaScript numbering (0 = Sunday). An empty periods list means closed.
