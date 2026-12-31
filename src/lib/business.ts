@@ -14,7 +14,11 @@ export const business = {
   locality: "Luzern",
   region: "LU",
   country: "Schweiz",
+  // The shop's Google Maps entry. The two links below carry its place ID.
   mapsLink: "https://maps.app.goo.gl/9pyFFFczcqGaLPuk9",
+  routeLink:
+    "https://www.google.com/maps/dir/?api=1&destination=Braca+Service%2C+Luzernerstrasse+117%2C+6014+Luzern&destination_place_id=ChIJ3zuO_Dj7j0cRKRPg-x3sejM",
+  reviewLink: "https://search.google.com/local/writereview?placeid=ChIJ3zuO_Dj7j0cRKRPg-x3sejM",
   latitude: 47.0502,
   longitude: 8.3093,
 };
@@ -33,6 +37,11 @@ export const openingHours: OpeningHoursGroup[] = [
   { label: "Samstag", short: "Sa", days: [6], periods: [["08:00", "14:00"]] },
   { label: "Sonntag", short: "So", days: [0], periods: [] },
 ];
+
+// Extra days off such as company holidays, in Swiss time, both dates included.
+// Public holidays are already covered in src/lib/holidays.ts.
+// Example: { from: "2027-07-19", to: "2027-07-31", reason: "Betriebsferien" }
+export const extraClosures: { from: string; to: string; reason: string }[] = [];
 
 // Places around the shop that customers come from (used for areaServed and copy).
 export const serviceArea = [
@@ -108,12 +117,22 @@ export const carBrands = [
 
 export type FaqTopic = "auto" | "schluessel" | "schuh";
 
-export const faq: { question: string; answer: string; topics: FaqTopic[] }[] = [
+// `home` marks the short selection on the start page; the service pages show
+// every entry of their topic.
+export const faq: { question: string; answer: string; topics: FaqTopic[]; home?: boolean }[] = [
   {
     question: "Kann ich bei euch einen Autoschlüssel kopieren lassen?",
     topics: ["auto", "schluessel"],
+    home: true,
     answer:
       "Ja. Wir kopieren Autoschlüssel aller gängigen Automarken in Luzern – klassische Schlüssel mit Transponder, Funkschlüssel und Keyless-Schlüssel. Rufen Sie kurz an (+41 76 401 88 42) und nennen Sie Marke, Modell und Jahrgang, dann sagen wir Ihnen, was nötig ist.",
+  },
+  {
+    question: "Ich habe meinen einzigen Autoschlüssel verloren. Was kann ich tun?",
+    topics: ["auto"],
+    home: true,
+    answer:
+      "Rufen Sie uns an: +41 76 401 88 42. Mit Marke, Modell und Jahrgang sagen wir Ihnen, ob wir ohne Originalschlüssel helfen können, was es kostet und ob das Auto dafür nötig ist.",
   },
   {
     question: "Könnt ihr Keyless-Go-Schlüssel kopieren und programmieren?",
@@ -136,6 +155,7 @@ export const faq: { question: string; answer: string; topics: FaqTopic[] }[] = [
   {
     question: "Was kostet ein Autoschlüssel mit Wegfahrsperre?",
     topics: ["auto", "schluessel"],
+    home: true,
     answer:
       "Das hängt vom Fahrzeugmodell ab. Rufen Sie uns an oder kommen Sie vorbei für einen kostenlosen Autoschlüsseltest und eine unverbindliche Preisauskunft.",
   },
@@ -148,6 +168,7 @@ export const faq: { question: string; answer: string; topics: FaqTopic[] }[] = [
   {
     question: "Ich habe mich ausgesperrt. Macht ihr Türöffnungen?",
     topics: ["schluessel"],
+    home: true,
     answer:
       "Ja, wir öffnen Türen im Notfall in Luzern und Umgebung. Rufen Sie an: +41 76 401 88 42, wir sagen Ihnen sofort, wann wir bei Ihnen sein können. Einen 24/7-Notdienst bieten wir nicht an.",
   },
@@ -160,6 +181,7 @@ export const faq: { question: string; answer: string; topics: FaqTopic[] }[] = [
   {
     question: "Wie lange dauert eine Schuhreparatur?",
     topics: ["schuh"],
+    home: true,
     answer:
       "Kleine Reparaturen dauern meist 30–60 Minuten; Besohlen oder aufwändigere Arbeiten können 1–3 Werktage benötigen.",
   },
@@ -178,6 +200,7 @@ export const faq: { question: string; answer: string; topics: FaqTopic[] }[] = [
   {
     question: "Welche Zahlungsmöglichkeiten gibt es?",
     topics: ["auto", "schluessel", "schuh"],
+    home: true,
     answer:
       "Wir akzeptieren TWINT und Bargeld. Kartenzahlungen sind derzeit leider nicht möglich.",
   },
@@ -188,3 +211,5 @@ export const faq: { question: string; answer: string; topics: FaqTopic[] }[] = [
       "Rufen Sie an: +41 76 401 88 42 oder kommen Sie vorbei: Luzernerstrasse 117, 6014 Luzern. Wir freuen uns auf Ihren Besuch.",
   },
 ];
+
+export const faqFor = (topic?: FaqTopic) => faq.filter((f) => (topic ? f.topics.includes(topic) : f.home));

@@ -7,7 +7,7 @@
 - E-Mail: bracaservice@sunrise.ch
 - Website: https://bracaservice.ch/
 - Google Maps: https://maps.app.goo.gl/9pyFFFczcqGaLPuk9
-- Öffnungszeiten: Dienstag–Freitag 08:00–12:00 und 13:00–17:00, Samstag 08:00–14:00, Sonntag und Montag geschlossen
+- Öffnungszeiten: Dienstag–Freitag 08:00–12:00 und 13:00–17:00, Samstag 08:00–14:00, Sonntag, Montag und an gesetzlichen Feiertagen geschlossen
 - Zahlung: TWINT und Bargeld (keine Kartenzahlung)
 - Einzugsgebiet: Luzern, Littau, Kriens, Emmen, Horw, Ebikon, Root, Malters, Meggen, Adligenswil
 
@@ -24,6 +24,7 @@
 - Keyless-Go- und Keyless-Entry-Schlüssel kopieren und programmieren
 - Funkschlüssel und Klappschlüssel reparieren: Gehäuse, Tasten, Platine, Batterie
 - Wegfahrsperre und Transponder programmieren bzw. anlernen
+- Einziger Autoschlüssel verloren: bitte anrufen, die Machbarkeit hängt von Marke, Modell und Jahrgang ab
 - Kostenloser Autoschlüsseltest (Funk und Transponder)
 - Alle gängigen Marken, u. a. VW, Audi, BMW, Mercedes-Benz, Škoda, Seat, Cupra, Opel, Ford, Renault, Dacia, Peugeot, Citroën, Fiat, Alfa Romeo, Jeep, Toyota, Lexus, Mazda, Nissan, Honda, Mitsubishi, Subaru, Suzuki, Hyundai, Kia, Volvo, Mini, Porsche, Land Rover, Jaguar, Smart
 

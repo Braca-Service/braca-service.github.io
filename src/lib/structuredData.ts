@@ -1,7 +1,10 @@
-import { business, carBrands, carKeyServices, faq, openingHours, serviceArea, siteUrl } from "@/lib/business";
+import { business, carBrands, carKeyServices, extraClosures, faqFor, openingHours, serviceArea, siteUrl } from "@/lib/business";
+import { publicHolidays } from "@/lib/holidays";
 import { homePage, type PageMeta } from "@/lib/pages";
 
 const schemaDays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+const buildYear = new Date().getFullYear();
 
 // schema.org JSON-LD for search engines and AI agents. Injected into each
 // prerendered page by scripts/prerender.js.
@@ -9,7 +12,7 @@ export const structuredData = (page: PageMeta) => {
   const businessId = `${siteUrl}#business`;
   const pageUrl = new URL(page.path, siteUrl).href;
   const isHome = page.path === homePage.path;
-  const pageFaq = page.faqTopic ? faq.filter((f) => f.topics.includes(page.faqTopic!)) : faq;
+  const pageFaq = faqFor(page.faqTopic);
 
   const offer = (name: string, description: string) => ({
     "@type": "Offer",
@@ -59,6 +62,18 @@ export const structuredData = (page: PageMeta) => {
             closes,
           }));
         }),
+        // Closed days (opens = closes = 00:00) for the build year and the next.
+        specialOpeningHoursSpecification: [
+          ...[buildYear, buildYear + 1].flatMap(publicHolidays).map((h) => ({ name: h.name, from: h.date, to: h.date })),
+          ...extraClosures.map((c) => ({ name: c.reason, from: c.from, to: c.to })),
+        ].map(({ name, from, to }) => ({
+          "@type": "OpeningHoursSpecification",
+          name,
+          validFrom: from,
+          validThrough: to,
+          opens: "00:00",
+          closes: "00:00",
+        })),
         knowsAbout: [
           "Autoschlüssel kopieren",
           "Autoschlüssel reparieren",

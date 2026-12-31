@@ -1,3 +1,4 @@
+import PhoneDisclosure from "@/components/PhoneDisclosure";
 import { services } from "@/lib/services";
 
 // The two trades with their own pages get room; the rest form a compact index.
@@ -6,13 +7,12 @@ const more = services.filter((s) => !s.href);
 
 const ServicesGrid = () => {
   return (
-    <section id="services" className="scroll-mt-20 py-16 sm:py-24">
+    <section id="services" className="py-16 sm:py-24">
       <div className="wrap">
         <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-x-8">
           <h2 className="heading-section lg:col-span-6">Unsere Leistungen in Luzern</h2>
           <p className="lead lg:col-span-5 lg:col-start-8">
-            Schlüsselservice, Schuhreparaturen, Gravuren und mehr. Meist sofort erledigt, fachgerecht und fair
-            bepreist.
+            Schlüsselservice, Schuhreparaturen, Gravuren und mehr. Vieles erledigen wir, während Sie warten.
           </p>
         </div>
 
@@ -38,11 +38,13 @@ const ServicesGrid = () => {
             <article key={service.title} className="border-t-2 border-ink pt-4">
               <h3 className="heading-sub">{service.title}</h3>
               <p className="mt-1.5 text-slate">{service.description}</p>
-              <ul className="mt-4 list-[square] space-y-1.5 pl-5 text-[1rem] marker:text-brand">
-                {service.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <PhoneDisclosure showLabel="Beispiele anzeigen" hideLabel="Beispiele ausblenden" about={service.title}>
+                <ul className="mt-2 list-[square] space-y-1.5 pl-5 text-[1rem] marker:text-brand sm:mt-4">
+                  {service.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </PhoneDisclosure>
             </article>
           ))}
         </div>

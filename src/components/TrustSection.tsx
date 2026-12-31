@@ -6,13 +6,13 @@ const facts = [
   },
   {
     term: "Wartezeit",
-    value: "Meist sofort fertig, während Sie warten",
-    note: "Express-Service für Schlüssel, Absätze und Batteriewechsel.",
+    value: "Schlüssel meist in wenigen Minuten",
+    note: "Kleine Schuhreparaturen meist 30–60 Minuten, Besohlen 1–3 Werktage, Stempel 24 Stunden.",
   },
   {
     term: "Preise",
-    value: "Transparent kalkuliert, ohne Überraschungen",
-    note: "Der Autoschlüsseltest ist kostenlos.",
+    value: "Autoschlüssel je nach Modell",
+    note: "Mit Marke, Modell und Jahrgang sagen wir Ihnen am Telefon, was es kostet. Der Autoschlüsseltest ist kostenlos.",
   },
   {
     term: "Bezahlen",

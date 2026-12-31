@@ -1,4 +1,4 @@
-import { MapPin, Star } from "lucide-react";
+import { MapPin } from "lucide-react";
 import OpenNow from "@/components/OpenNow";
 import { business, openingHours } from "@/lib/business";
 import { useOpenStatus } from "@/hooks/use-open-status";
@@ -8,7 +8,7 @@ const OpeningHours = () => {
   const live = useOpenStatus();
 
   return (
-    <section id="opening-hours" className="scroll-mt-20 bg-steel py-16 sm:py-24">
+    <section id="opening-hours" className="bg-steel py-16 sm:py-24">
       <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-6">
           <h2 className="heading-section">Öffnungszeiten</h2>
@@ -20,13 +20,13 @@ const OpeningHours = () => {
               return (
                 <div
                   key={g.label}
-                  className="grid grid-cols-[1fr_auto] items-baseline gap-4 border-b border-steel-line py-4 last:border-b-0 sm:py-5"
+                  className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-steel-line py-4 last:border-b-0 sm:py-5"
                 >
                   <dt className={cn("font-bold", isToday ? "text-brand" : "text-ink")}>
                     {g.label}
-                    {isToday && <span className="ml-2 font-normal">(heute)</span>}
+                    {isToday && <span className="ml-2 font-normal">{live?.status?.open === false && live.status.closure ? "(heute geschlossen)" : "(heute)"}</span>}
                   </dt>
-                  <dd className="text-right font-display text-[1.1875rem] font-semibold text-ink">
+                  <dd className="ml-auto text-right font-display text-[1.1875rem] font-semibold text-ink">
                     {g.periods.length ? (
                       g.periods.map(([o, c]) => (
                         <span key={o} className="block">
@@ -41,13 +41,14 @@ const OpeningHours = () => {
               );
             })}
           </dl>
+          <p className="mt-4 text-slate">An gesetzlichen Feiertagen geschlossen.</p>
         </div>
 
-        <div id="contact" className="scroll-mt-20 lg:col-span-5 lg:col-start-8">
+        <div id="contact" className="lg:col-span-5 lg:col-start-8">
           <h2 className="heading-section">Kontakt</h2>
 
           <address className="mt-6 not-italic">
-            <span className="block font-display text-[1.75rem] font-bold leading-tight text-ink sm:text-[2.25rem]">
+            <span className="block font-display text-[min(1.75rem,8.5vw)] font-bold leading-tight text-ink sm:text-[2.25rem]">
               {business.streetAddress}
               <br />
               {business.postalCode} {business.locality}
@@ -81,27 +82,15 @@ const OpeningHours = () => {
             </div>
           </dl>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            {/* Phones have "Route" in the fixed call bar. */}
-            <a
-              href={business.mapsLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-quiet hidden border-ink/25 text-ink hover:border-ink sm:inline-flex"
-            >
-              <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span>Route planen</span>
-            </a>
-            <a
-              href={business.mapsLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-quiet border-ink/25 text-ink hover:border-ink"
-            >
-              <Star className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span>Auf Google bewerten</span>
-            </a>
-          </div>
+          <a
+            href={business.routeLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-quiet mt-8 border-ink/25 text-ink hover:border-ink max-sm:flex"
+          >
+            <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>Route planen</span>
+          </a>
         </div>
       </div>
     </section>
