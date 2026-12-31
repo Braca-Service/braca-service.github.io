@@ -8,7 +8,7 @@ export type PageMeta = {
   description: string;
   // Short name for breadcrumbs and cross-links.
   name: string;
-  // Which FAQ entries the page shows; undefined = all.
+  // Which FAQ entries the page shows; undefined = the start page selection.
   faqTopic?: FaqTopic;
   // schema.org Service name for the page's main service.
   serviceType?: string;
@@ -26,7 +26,7 @@ export const homePage: PageMeta = {
   title: "Schlüsseldienst & Autoschlüssel Luzern – Schuhmacher | Braca Service",
   description:
     "Schlüsseldienst, Schuhmacher & Schuster in Luzern: Autoschlüssel kopieren & reparieren – jede Marke, mit und ohne Keyless. Wegfahrsperre, Schlüssel kopieren, Schuhreparatur. Kostenloser Autoschlüsseltest.",
-  updated: "2026-12-14",
+  updated: "2026-12-31",
 };
 
 export const carKeyPage: PageMeta = {
@@ -37,7 +37,7 @@ export const carKeyPage: PageMeta = {
     "Autoschlüssel nachmachen in Luzern für jede Automarke – mit und ohne Keyless. Funkschlüssel reparieren, Wegfahrsperre & Transponder programmieren. Kostenloser Autoschlüsseltest. ☎ +41 76 401 88 42",
   faqTopic: "auto",
   serviceType: "Autoschlüssel kopieren und reparieren",
-  updated: "2026-12-14",
+  updated: "2026-12-31",
 };
 
 export const locksmithPage: PageMeta = {
@@ -48,7 +48,7 @@ export const locksmithPage: PageMeta = {
     "Schlüsseldienst in Luzern: Türöffnung im Notfall, Schlüssel kopieren & nachmachen, Zylinderschlüssel nach Code, Briefkasten-, Velo- & Motorradschlüssel. Partner von dormakaba, Sea, EVVA, Abus & VOX.",
   faqTopic: "schluessel",
   serviceType: "Schlüsseldienst",
-  updated: "2026-12-14",
+  updated: "2026-12-31",
 };
 
 export const shoePage: PageMeta = {
@@ -59,7 +59,7 @@ export const shoePage: PageMeta = {
     "Schuhmacher & Schuster in Luzern: Absatz ersetzen, Schuhe neu besohlen, Weiten, orthopädische Anpassungen und Wanderschuh-Service. Kleine Reparaturen oft in 30–60 Minuten.",
   faqTopic: "schuh",
   serviceType: "Schuhreparatur",
-  updated: "2026-12-14",
+  updated: "2026-12-31",
 };
 
 export const servicePages = [carKeyPage, locksmithPage, shoePage];

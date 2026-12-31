@@ -1,13 +1,15 @@
 import { Plus } from "lucide-react";
-import { business, faq, type FaqTopic } from "@/lib/business";
+import { business, faqFor, type FaqTopic } from "@/lib/business";
+import { servicePages } from "@/lib/pages";
+import { cn } from "@/lib/utils";
 
 // Native <details> so the answers are part of the static HTML that
 // search engines and AI agents read, even without JavaScript.
 const FAQSection = ({ topic, heading = "Häufige Fragen" }: { topic?: FaqTopic; heading?: string }) => {
-  const items = topic ? faq.filter((f) => f.topics.includes(topic)) : faq;
+  const items = faqFor(topic);
 
   return (
-    <section id="faq" className="scroll-mt-20 py-16 sm:py-24">
+    <section id="faq" className={cn("py-16 sm:py-24", !topic && "bg-steel")}>
       <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
@@ -37,6 +39,19 @@ const FAQSection = ({ topic, heading = "Häufige Fragen" }: { topic?: FaqTopic; 
               <p className="max-w-[40rem] pb-6 pr-10 text-slate">{item.answer}</p>
             </details>
           ))}
+          {!topic && (
+            <p className="mt-6 text-slate">
+              Mehr Antworten zu{" "}
+              {servicePages.map((page, i) => (
+                <span key={page.path}>
+                  {i > 0 && (i === servicePages.length - 1 ? " und " : ", ")}
+                  <a href={`${page.path}#faq`} className="text-link">
+                    {page.name}
+                  </a>
+                </span>
+              ))}
+            </p>
+          )}
         </div>
       </div>
     </section>

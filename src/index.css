@@ -56,7 +56,16 @@
 
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 5rem;
+    /* Clears the sticky header, and on phones the fixed call bar (taller while closed). */
+    scroll-padding-top: 4rem;
+    scroll-padding-bottom: calc(8.5rem + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 640px) {
+    html {
+      scroll-padding-top: 5rem;
+      scroll-padding-bottom: 0;
+    }
   }
 
   body {
@@ -114,6 +123,12 @@
     @apply mx-auto w-full max-w-[75rem] px-4 sm:px-6 lg:px-8;
   }
 
+  /* Long words wrap instead of widening the page (large system fonts). */
+  .wrap.grid > *,
+  .wrap .grid > * {
+    min-width: 0;
+  }
+
   .on-ink {
     --focus: #d6ae52;
     @apply bg-ink text-white;
@@ -124,13 +139,14 @@
   }
 
   .heading-section {
-    font-size: clamp(1.875rem, 1.35rem + 2.1vw, 3rem);
+    /* The vw cap keeps long German words on screen with large system fonts. */
+    font-size: min(clamp(1.875rem, 1.35rem + 2.1vw, 3rem), 10vw);
     line-height: 1.08;
     letter-spacing: -0.01em;
   }
 
   .heading-sub {
-    font-size: clamp(1.3125rem, 1.2rem + 0.4vw, 1.5rem);
+    font-size: min(clamp(1.3125rem, 1.2rem + 0.4vw, 1.5rem), 8vw);
     line-height: 1.2;
   }
 
@@ -142,7 +158,7 @@
 
   /* The one button style that matters: call the shop. */
   .btn-call {
-    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg bg-brass px-5 py-2.5 font-display text-[1.1875rem] font-bold leading-tight text-ink transition-colors hover:bg-brass-light;
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg bg-brass px-5 py-2.5 font-display text-[min(1.1875rem,6vw)] font-bold leading-tight text-ink transition-colors hover:bg-brass-light;
   }
 
   .btn-quiet {
@@ -155,6 +171,23 @@
 
   .text-link {
     @apply font-bold text-brand underline decoration-brand/40 decoration-2 underline-offset-4 transition-colors hover:decoration-brand;
+  }
+
+  /* Lists that PhoneDisclosure folds away on phones. */
+  @media (max-width: 639px) {
+    .phone-fold {
+      display: none;
+    }
+  }
+
+  @media (scripting: none) {
+    .phone-fold {
+      display: block;
+    }
+
+    .phone-fold-toggle {
+      display: none;
+    }
   }
 
   /* FAQ answers: <details> stays native so answers are in the static HTML. */

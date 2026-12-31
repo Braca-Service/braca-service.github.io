@@ -12,8 +12,8 @@ const Index = () => (
     <Hero />
     <CarKeySection />
     <TrustSection />
-    <ServicesGrid />
     <OpeningHours />
+    <ServicesGrid />
     <FAQSection />
   </PageLayout>
 );

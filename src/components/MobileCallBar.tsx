@@ -1,20 +1,40 @@
 import { MapPin } from "lucide-react";
 import CallButton from "@/components/CallButton";
 import { business } from "@/lib/business";
+import { describeReopening } from "@/lib/openStatus";
+import { useOpenStatus } from "@/hooks/use-open-status";
 
+const mailLink = `mailto:${business.email}?subject=${encodeURIComponent("Anfrage")}&body=${encodeURIComponent(
+  "Mein Anliegen:\n\nBei Autoschlüsseln bitte angeben\nMarke:\nModell:\nJahrgang:\n\nMeine Telefonnummer:\n"
+)}`;
+
+// Sizes are capped in vw so the bar stays small with large system fonts.
 const MobileCallBar = () => {
+  const status = useOpenStatus()?.status;
+
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t border-steel-line bg-white/95 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur sm:hidden">
-      <CallButton className="flex-1" />
-      <a
-        href={business.mapsLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Route zur ${business.streetAddress} planen`}
-        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border-2 border-steel-line text-ink"
-      >
-        <MapPin className="h-5 w-5" aria-hidden="true" />
-      </a>
+    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-steel-line bg-white/95 px-[min(0.75rem,3vw)] pt-[min(0.75rem,3vw)] pb-[calc(min(0.75rem,3vw)+env(safe-area-inset-bottom))] backdrop-blur sm:hidden">
+      {status?.open === false && (
+        <p className="-mt-[min(0.5rem,2vw)] mb-[min(0.25rem,1vw)] flex flex-wrap items-center justify-between gap-x-3 text-[min(0.9375rem,4.2vw)] leading-tight text-graphite">
+          <span>Geschlossen bis {describeReopening(status.reopens, true)}</span>
+          <a href={mailLink} className="text-link inline-flex min-h-[44px] items-center">
+            E-Mail schreiben
+          </a>
+        </p>
+      )}
+      <div className="flex gap-[min(0.5rem,2vw)]">
+        <CallButton className="min-h-[min(3rem,14vw)] flex-1 gap-[min(0.625rem,2vw)] px-[min(0.5rem,2vw)] text-[min(1.1875rem,5.2vw)] max-[359px]:[&>svg]:hidden" />
+        <a
+          href={business.routeLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Route zur ${business.streetAddress} planen`}
+          className="flex min-h-[min(3rem,14vw)] shrink-0 items-center justify-center gap-[min(0.375rem,1.5vw)] rounded-lg border-2 border-steel-line px-[min(0.75rem,3vw)] text-[min(1.0625rem,4.6vw)] font-bold text-ink"
+        >
+          <MapPin className="h-[min(1.25rem,5.5vw)] w-[min(1.25rem,5.5vw)]" aria-hidden="true" />
+          Route
+        </a>
+      </div>
     </div>
   );
 };

@@ -14,7 +14,7 @@ const OpenNow = ({ onInk = false, className }: { onInk?: boolean; className?: st
     title = "Jetzt geöffnet";
     detail = `bis ${status.until} Uhr`;
   } else if (status?.open === false) {
-    title = "Jetzt geschlossen,";
+    title = status.closure ? `Heute geschlossen (${status.closure}),` : "Jetzt geschlossen,";
     detail = `öffnet ${describeReopening(status.reopens)}`;
   }
 

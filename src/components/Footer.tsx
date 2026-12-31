@@ -5,7 +5,7 @@ import { homePage, servicePages } from "@/lib/pages";
 // footer, and keeps that space in the footer's colour instead of a white strip.
 const Footer = () => {
   return (
-    <footer className="on-ink pb-[calc(7rem+env(safe-area-inset-bottom))] pt-14 sm:pb-8 sm:pt-20">
+    <footer className="on-ink pb-[calc(9rem+env(safe-area-inset-bottom))] pt-14 sm:pb-8 sm:pt-20">
       <div className="wrap">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8">
           <div className="sm:col-span-2 lg:col-span-5">
@@ -22,7 +22,7 @@ const Footer = () => {
               </a>
             </p>
             <p className="mt-1">
-              <a href={`mailto:${business.email}`} className="inline-block py-1.5 text-white/85 underline-offset-4 hover:underline">
+              <a href={`mailto:${business.email}`} className="inline-block py-1.5 text-white/85 underline-offset-4 [overflow-wrap:anywhere] hover:underline">
                 {business.email}
               </a>
             </p>
@@ -59,7 +59,7 @@ const Footer = () => {
             <ul className="mt-2 space-y-1">
               <li>
                 <a
-                  href={business.mapsLink}
+                  href={business.routeLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block py-1.5 text-white/85 underline-offset-4 hover:text-white hover:underline"
@@ -69,7 +69,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href={business.mapsLink}
+                  href={business.reviewLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block py-1.5 text-white/85 underline-offset-4 hover:text-white hover:underline"
@@ -83,7 +83,10 @@ const Footer = () => {
 
         <div className="mt-12 space-y-2 border-t border-white/20 pt-6 text-[0.9375rem] text-white/65">
           <p>Für Kundinnen und Kunden aus {serviceArea.join(", ")} und Umgebung.</p>
-          <p>&copy; {new Date().getFullYear()} Braca Service. Alle Rechte vorbehalten.</p>
+          <p>
+            {/* The prerendered year can lag behind the visitor's until the next build. */}
+            &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> Braca Service. Alle Rechte vorbehalten.
+          </p>
         </div>
       </div>
     </footer>

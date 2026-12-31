@@ -15,7 +15,7 @@ const Locksmith = () => (
     <LandingHero
       page={locksmithPage}
       heading="Schlüsseldienst in Luzern – Schlüssel kopieren"
-      intro="Haus-, Wohnungs-, Briefkasten-, Velo- und Autoschlüssel: Wir machen Ihre Schlüssel präzise nach, meist sofort, während Sie warten. Als verifizierter Partner von dormakaba, Sea, EVVA, Abus und VOX auch Sicherheitsschlüssel nach Code. Ausgesperrt? Wir öffnen Ihre Tür im Notfall."
+      intro="Haus-, Wohnungs-, Briefkasten-, Velo- und Autoschlüssel: Wir machen Ihre Schlüssel präzise nach, meist sofort, während Sie warten. Als verifizierter Partner von dormakaba, Sea, EVVA, Abus und VOX auch Sicherheitsschlüssel nach Code. Ausgesperrt? Wir öffnen Ihre Tür im Notfall, bieten aber keinen 24/7-Notdienst."
       highlights={["Schlüssel nachmachen", "Türöffnung im Notfall", "Zylinderschlüssel nach Code", "Autoschlüssel"]}
     />
     <ServiceDetail

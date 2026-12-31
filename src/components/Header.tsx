@@ -22,7 +22,7 @@ const Header = () => {
       >
         Zum Inhalt springen
       </a>
-      <div className="wrap flex h-14 items-center justify-between gap-3 sm:h-[4.5rem]">
+      <div className="wrap flex min-h-14 flex-wrap items-center justify-between gap-x-3 sm:min-h-[4.5rem]">
         <a href="/" className="shrink-0" aria-label="Braca Service – Startseite">
           <img
             src={bracaLogo}
@@ -33,8 +33,8 @@ const Header = () => {
           />
         </a>
 
-        <nav aria-label="Hauptnavigation" className="min-w-0 overflow-x-auto">
-          <ul className="flex items-center gap-x-3 whitespace-nowrap text-[0.8125rem] font-bold min-[400px]:gap-x-4 min-[400px]:text-[0.875rem] sm:gap-x-7 sm:text-base">
+        <nav aria-label="Hauptnavigation" className="min-w-0">
+          <ul className="flex flex-wrap items-center gap-x-3 whitespace-nowrap text-[0.8125rem] font-bold min-[400px]:gap-x-4 min-[400px]:text-[0.875rem] sm:gap-x-7 sm:text-base">
             {navLinks.map((link) => (
               <li
                 key={link.href}
