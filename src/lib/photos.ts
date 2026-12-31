@@ -8,8 +8,8 @@ import blanks640 from "@/assets/photos/rohlinge-640.webp";
 import blanks1200 from "@/assets/photos/rohlinge-1200.webp";
 import shoe640 from "@/assets/photos/schuhmacher-640.webp";
 import shoe1200 from "@/assets/photos/schuhmacher-1200.webp";
-import map640 from "@/assets/photos/karte-littau-640.webp";
-import map1200 from "@/assets/photos/karte-littau-1200.webp";
+import mapPhone from "@/assets/photos/karte-littau-handy.webp";
+import mapWide from "@/assets/photos/karte-littau-breit.webp";
 
 // Stand-in photographs under the Unsplash licence until the shop has its own.
 // Sources are listed in src/assets/photos/QUELLEN.md.
@@ -28,4 +28,9 @@ export const wallWideSrcSet = `${wallWide1440} 1440w, ${wallWide2400} 2400w`;
 export const carPhoto = photo(car640, car1200, 900, "Autoschlüssel mit Fernbedienung");
 export const blanksPhoto = photo(blanks640, blanks1200, 900, "Reihen von Schlüsselrohlingen");
 export const shoePhoto = photo(shoe640, shoe1200, 900, "Hände bearbeiten einen Schuhleisten mit der Feile");
-export const mapImage = photo(map640, map1200, 900, "Karte von Littau mit dem Geschäft an der Luzernerstrasse 117");
+// Two crops of the same map, both centred on the shop, so street names stay readable on phones.
+export const mapImage = {
+  phone: mapPhone,
+  wide: mapWide,
+  alt: "Karte von Littau mit dem Geschäft an der Luzernerstrasse 117",
+};

@@ -1,5 +1,4 @@
 import OpenNow from "@/components/OpenNow";
-import Photo from "@/components/Photo";
 import RouteButton from "@/components/RouteButton";
 import { business, openingHours } from "@/lib/business";
 import { mapImage } from "@/lib/photos";
@@ -69,7 +68,18 @@ const OpeningHours = () => {
         className="relative block min-h-[20rem] lg:min-h-0"
         aria-label="Geschäft in Google Maps öffnen"
       >
-        <Photo photo={mapImage} sizes="(min-width: 1024px) 50vw, 100vw" className="absolute inset-0 h-full" />
+        <picture>
+          <source media="(max-width: 639px)" srcSet={mapImage.phone} width={1200} height={900} />
+          <img
+            src={mapImage.wide}
+            alt={mapImage.alt}
+            width={1920}
+            height={1440}
+            loading="lazy"
+            decoding="async"
+            className="photo absolute inset-0 h-full"
+          />
+        </picture>
         <svg viewBox="0 0 32 42" aria-hidden="true" className="absolute left-1/2 top-1/2 h-14 w-auto -translate-x-1/2 -translate-y-full">
           <path d="M16 41C16 41 30 25 30 15.500A14 14 0 0 0 2 15.500C2 25 16 41 16 41Z" fill="#4a57a3" stroke="#fff" strokeWidth="2" />
           <circle cx="16" cy="15.500" r="5" fill="#fff" />

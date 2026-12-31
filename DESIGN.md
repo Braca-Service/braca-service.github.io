@@ -105,7 +105,7 @@ A plain white shop site in which photographs of the trade supply the colour. The
 
 This is the category standard, chosen by the owner ("Das Übliche") and played straight. Hierarchy comes from type size and weight, white space and rules. Information sits directly on the page as text, lists and two-column rows, not in cards.
 
-The photographs are stand-ins under the Unsplash licence until the owner sends photographs of the shop. Their sources are in `src/assets/photos/QUELLEN.md`; the sets are defined in `src/lib/photos.ts`. The topographic map of Littau is a different kind of image: it shows the real location and stays.
+The photographs are stand-ins under the Unsplash licence until the owner sends photographs of the shop. Their sources are in `src/assets/photos/QUELLEN.md`; the sets are defined in `src/lib/photos.ts`. The light street map of Littau is a different kind of image: it shows the real location and stays.
 
 Provenance: seed:fba13d37ccf28876, canon exit chosen by the owner over the assigned direction.
 
@@ -225,7 +225,7 @@ Below 640px a white bar is fixed to the bottom edge with the call button and a c
 Photographs use `.photo` (full width, `object-fit: cover`, tint ground) with a responsive `srcSet`, intrinsic dimensions and a German description. Phone crops are 3:2, or 4:3 for the smaller service pair. Three service photographs link to their pages; the whole block is the target.
 
 ### Map
-A topographic map of Littau fills one half of the hours section, with a logo-blue pin edged in white. The "© swisstopo" credit in the lower right corner is mandatory. The whole map opens the location in Google Maps.
+A light street map of Littau fills one half of the hours section, with a logo-blue pin edged in white. The "© swisstopo" credit in the lower right corner is mandatory. The whole map opens the location in Google Maps.
 
 ### Footer
 An ink ground with white text: address and contact on the left, links on the right, small notes in white at 75% opacity. Extra bottom padding on phones keeps the call bar from covering it.
