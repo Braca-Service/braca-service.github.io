@@ -3,11 +3,8 @@
 @tailwind utilities;
 
 /*
-  Braca Service design system.
-  Palette: Tinte #1b2150 (ink), Braca-Blau #4a57a3 (logo), Messing #d6ae52 (brass),
-  Stahl #e7e9f0 (steel). Brass is reserved for the call button and the key edge.
-  Type: Zilla Slab (headings) + Atkinson Hyperlegible Next (body), scale
-  14 / 16 / 18 / 21 / 24 / 36 / 48 / 60 / 72 px.
+  Braca Service design system. White ground, logo blue for actions, ink for
+  headings and the footer; photographs bring the colour. One family: Figtree.
   shadcn/ui tokens below are HSL triplets mapped onto the same palette.
 */
 
@@ -43,7 +40,7 @@
 
     --radius: 0.5rem;
 
-    /* Focus ring colour; dark sections switch it to brass. */
+    /* Focus ring colour; the dark footer switches it to white. */
     --focus: #4a57a3;
 
     /* Lets <details> answers open smoothly where supported. */
@@ -71,8 +68,8 @@
   body {
     @apply bg-white font-sans text-graphite antialiased;
     font-size: 1.0625rem;
-    line-height: 1.55;
-    font-size-adjust: from-font;
+    line-height: 1.5;
+    overflow-wrap: break-word;
   }
 
   @media (min-width: 640px) {
@@ -84,8 +81,9 @@
   h1,
   h2,
   h3 {
-    @apply font-display text-ink;
-    font-weight: 700;
+    @apply text-ink;
+    font-weight: 750;
+    letter-spacing: -0.015em;
     text-wrap: balance;
     overflow-wrap: break-word;
   }
@@ -113,14 +111,14 @@
   }
 
   ::selection {
-    background: #d6ae52;
-    color: #1b2150;
+    background: #4a57a3;
+    color: #fff;
   }
 }
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[75rem] px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[78rem] px-5 sm:px-8;
   }
 
   /* Long words wrap instead of widening the page (large system fonts). */
@@ -129,77 +127,79 @@
     min-width: 0;
   }
 
-  .on-ink {
-    --focus: #d6ae52;
-    @apply bg-ink text-white;
+  /* The vw caps keep long German words on screen with large system fonts. */
+  .h-page {
+    font-size: min(clamp(2.125rem, 1.5rem + 2.2vw, 3.5rem), 9.6vw);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
   }
 
-  .on-ink :is(h1, h2, h3) {
-    @apply text-white;
+  .h-section {
+    font-size: min(clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem), 9vw);
+    line-height: 1.12;
   }
 
-  .heading-section {
-    /* The vw cap keeps long German words on screen with large system fonts. */
-    font-size: min(clamp(1.875rem, 1.35rem + 2.1vw, 3rem), 10vw);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-  }
-
-  .heading-sub {
-    font-size: min(clamp(1.3125rem, 1.2rem + 0.4vw, 1.5rem), 8vw);
-    line-height: 1.2;
+  .h-item {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+    font-size: min(1.3125rem, 7vw);
+    line-height: 1.25;
   }
 
   .lead {
-    @apply max-w-[36rem] text-slate;
-    font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
-    line-height: 1.5;
+    @apply max-w-[38rem] sm:text-[1.1875rem];
   }
 
-  /* The one button style that matters: call the shop. */
-  .btn-call {
-    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg bg-brass px-5 py-2.5 font-display text-[min(1.1875rem,6vw)] font-bold leading-tight text-ink transition-colors hover:bg-brass-light;
+  .btn {
+    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-lg border-2 border-brand px-6 py-2.5 text-center font-bold leading-tight transition-colors;
+    font-size: min(1.125rem, 5.6vw);
   }
 
-  .btn-quiet {
-    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg border-2 px-5 py-2.5 font-bold transition-colors;
+  .btn-main {
+    @apply bg-brand text-white hover:border-brand-dark hover:bg-brand-dark;
   }
 
-  .on-ink .btn-quiet {
-    @apply border-white/35 text-white hover:border-white hover:bg-white/5;
+  .btn-plain {
+    @apply bg-white text-brand hover:bg-tint;
   }
 
   .text-link {
     @apply font-bold text-brand underline decoration-brand/40 decoration-2 underline-offset-4 transition-colors hover:decoration-brand;
   }
 
-  /* Lists that PhoneDisclosure folds away on phones. */
-  @media (max-width: 639px) {
-    .phone-fold {
-      display: none;
-    }
+  .photo {
+    @apply block w-full bg-tint object-cover;
+  }
+
+  /* Phone call bar: appears once the call buttons in the hero have scrolled away. */
+  .call-bar {
+    transition:
+      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0.25s;
+  }
+
+  .call-bar[data-away="true"] {
+    transform: translateY(100%);
+    visibility: hidden;
   }
 
   @media (scripting: none) {
-    .phone-fold {
-      display: block;
-    }
-
-    .phone-fold-toggle {
-      display: none;
+    .call-bar[data-away="true"] {
+      transform: none;
+      visibility: visible;
     }
   }
 
-  /* FAQ answers: <details> stays native so answers are in the static HTML. */
-  .faq-item summary {
+  /* <details> stays native so its content is in the static HTML. */
+  .fold summary {
     list-style: none;
   }
 
-  .faq-item summary::-webkit-details-marker {
+  .fold summary::-webkit-details-marker {
     display: none;
   }
 
-  .faq-item::details-content {
+  .fold::details-content {
     block-size: 0;
     overflow: hidden;
     transition:
@@ -207,35 +207,14 @@
       content-visibility 0.25s allow-discrete;
   }
 
-  .faq-item[open]::details-content {
+  .fold[open]::details-content {
     block-size: auto;
   }
 }
 
-/* The brass line along the key edge is traced once on load, like the key machine following a cut. */
-.key-trace {
-  animation: key-trace 1.4s cubic-bezier(0.55, 0, 0.25, 1) 0.2s both;
-}
-
-@keyframes key-trace {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .key-trace {
-    animation: none;
-  }
-
-  .faq-item::details-content {
+  .fold::details-content,
+  .call-bar {
     transition: none;
-  }
-
-  html {
-    scroll-behavior: auto;
   }
 }

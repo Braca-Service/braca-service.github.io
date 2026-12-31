@@ -10,10 +10,10 @@ import { homePage } from "@/lib/pages";
 const Index = () => (
   <PageLayout page={homePage}>
     <Hero />
+    <ServicesGrid />
     <CarKeySection />
     <TrustSection />
     <OpeningHours />
-    <ServicesGrid />
     <FAQSection />
   </PageLayout>
 );
